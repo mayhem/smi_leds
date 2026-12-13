@@ -32,9 +32,16 @@
 #define LED_PREBITS     4   // Number of zero bits before LED data
 #define LED_POSTBITS    4   // Number of zero bits after LED data
 #define BIT_NPULSES     3   // Number of O/P pulses per LED bit
-#define CHAN_MAXLEDS    450 // Maximum number of LEDs per channel. NOTE: more than 450 isnt possible somehow.
+//#define CHAN_MAXLEDS    450 // Maximum number of LEDs per channel. NOTE: more than 450 isnt possible somehow.
 #define REQUEST_THRESH  2   // DMA request threshold
-#define DMA_CHAN        10  // DMA channel to use
+//#define DMA_CHAN        10  // DMA channel to use
+
+// DMA 10 is a lite channel have a 16-bit TXFR_LEN counter (max 65,535 bytes), which overflows right at 910 LEDs in 8-channel mode (910 × 72 bytes = 65,520 bytes). 450 in 16-channel mode.
+// DMA 5 or 6 are unclaimed by kernel and are full DMA engines with a 30-bit TXFR_LEN field (supporting transfers up to 1 GB)
+// Results found with Google Gemini and tested on Rpi 3
+
+#define CHAN_MAXLEDS    1024
+#define DMA_CHAN        6
 
 // Length of data for 1 row (1 LED on each channel)
 #define LED_DLEN        (LED_NBITS * BIT_NPULSES)
